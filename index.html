@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Hifzhan & Triana</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wedding-gold': '#D4AF37',
+                        'wedding-champagne': '#F7E7CE',
+                        'wedding-dark': '#2D241E',
+                        'wedding-cream': '#FAF9F6'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'cursive': ['Great Vibes', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #B8860B, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        #music-control {
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-paused {
+            animation-play-state: paused !important;
+        }
+    </style>
+</head>
+<body class="font-montserrat text-wedding-dark bg-wedding-cream overflow-x-hidden">
+
+    <!-- Preloader Overlay -->
+    <div id="welcome-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-wedding-dark text-wedding-champagne p-6 text-center transition-all duration-1000">
+        <div class="mb-6" data-aos="zoom-in">
+            <h2 class="font-playfair text-xl tracking-widest mb-2 uppercase">The Wedding Of</h2>
+            <h1 class="font-cursive text-6xl mb-4">Hifzhan & Triana</h1>
+        </div>
+        <div class="mb-8 italic opacity-80">
+            <p>Kepada Bapak/Ibu/Saudara/i:</p>
+            <h3 class="text-2xl font-bold mt-2" id="guest-name">Tamu Undangan</h3>
+        </div>
+        <button onclick="openInvitation()" class="px-8 py-3 border-2 border-wedding-gold text-wedding-gold hover:bg-wedding-gold hover:text-white transition-all duration-300 rounded-full flex items-center gap-3">
+            <i class="fas fa-envelope-open"></i> Buka Undangan
+        </button>
+    </div>
+
+    <!-- Music Player -->
+    <div id="audio-container" class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+        <button id="music-control" onclick="toggleMusic()" class="w-12 h-12 bg-wedding-gold text-white rounded-full flex items-center justify-center shadow-xl music-paused">
+            <i class="fas fa-music"></i>
+        </button>
+        <audio id="wedding-music" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Navigation (Mobile Hidden initially) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md z-40 md:top-0 md:bottom-auto border-t md:border-b border-wedding-gold/20 flex justify-around p-3 md:px-12">
+        <a href="#home" class="flex flex-col items-center text-xs text-wedding-gold"><i class="fas fa-home text-lg"></i><span>Beranda</span></a>
+        <a href="#mempelai" class="flex flex-col items-center text-xs text-gray-500"><i class="fas fa-heart text-lg"></i><span>Mempelai</span></a>
+        <a href="#acara" class="flex flex-col items-center text-xs text-gray-500"><i class="fas fa-calendar-alt text-lg"></i><span>Acara</span></a>
+        <a href="#galeri" class="flex flex-col items-center text-xs text-gray-500"><i class="fas fa-images text-lg"></i><span>Galeri</span></a>
+        <a href="#rsvp" class="flex flex-col items-center text-xs text-gray-500"><i class="fas fa-edit text-lg"></i><span>RSVP</span></a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden parallax" style="background-image: url('https://lh3.googleusercontent.com/d/1GQfBlaOWx11NpGSqftFcmTk9sNUdWELp');">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 text-center text-white px-4" data-aos="fade-up" data-aos-duration="2000">
+            <p class="font-montserrat tracking-[0.3em] uppercase mb-4 text-sm md:text-lg">The Wedding Invitation</p>
+            <h1 class="font-cursive text-7xl md:text-9xl mb-6">Hifzhan & Triana</h1>
+            <p class="font-playfair text-xl md:text-2xl italic tracking-widest">14 Maret 2027</p>
+            <div class="mt-12 animate-bounce">
+                <i class="fas fa-chevron-down text-2xl opacity-70"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mempelai Section -->
+    <section id="mempelai" class="py-20 px-6 bg-wedding-cream relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-32 md:w-64 opacity-20 pointer-events-none">
+            <img src="https://www.transparentpng.com/download/flower/leaf-wedding-flower-png-transparent-5.png" alt="Flower Decoration">
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-cursive text-5xl text-wedding-gold mb-4" data-aos="fade-up">Assalamu'alaikum Wr. Wb.</h2>
+            <p class="mb-12 text-sm leading-relaxed" data-aos="fade-up">Maha Suci Allah yang telah menciptakan mahluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah putra-putri kami:</p>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Groom -->
+                <div data-aos="fade-right">
+                    <div class="relative inline-block mb-6">
+                        <img src="https://lh3.googleusercontent.com/d/1qSk_VN1TFb4v9Tyw8DsE7wxuUmZsc2YU" alt="Mohamad Hifzhan Qardhowi" class="w-64 h-64 object-cover rounded-full border-4 border-wedding-gold shadow-2xl mx-auto">
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-wedding-gold mb-2">Mohamad Hifzhan Qardhowi, S.H</h3>
+                    <p class="text-sm font-semibold mb-4">Putra Ke-2</p>
+                    <p class="text-xs italic leading-relaxed">
+                        Bapak Hi Abjan Jauhar, S.Ag <br> & <br> Ibu Hj. Kalsum Djalaludin
+                    </p>
+                </div>
+
+                <!-- Bride -->
+                <div data-aos="fade-left">
+                    <div class="relative inline-block mb-6">
+                        <img src="https://lh3.googleusercontent.com/d/1mmwUaSKSl3RLyQmhG1lUhNyyS_57CCmA" alt="Triana Widya" class="w-64 h-64 object-cover rounded-full border-4 border-wedding-gold shadow-2xl mx-auto">
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-wedding-gold mb-2">Triana Widya</h3>
+                    <p class="text-sm font-semibold mb-4">Putri Ke-3</p>
+                    <p class="text-xs italic leading-relaxed">
+                        Bapak Abdurrahman Alkaff <br> & <br> Ibu Ifon
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Story -->
+    <section class="py-20 bg-white px-6">
+        <div class="max-w-3xl mx-auto text-center glass-morphism p-8 md:p-12 rounded-3xl shadow-xl" data-aos="zoom-in">
+            <i class="fas fa-heart text-wedding-gold text-4xl mb-6"></i>
+            <h2 class="font-playfair text-3xl mb-6 text-gradient font-bold uppercase tracking-widest">Cerita Cinta Kami</h2>
+            <p class="italic leading-loose text-gray-700">
+                "Awal Mula pertemuan kami sewaktu Bersekolah di MAN 1 Palu, yang tadinya hanya hubungan antar senior osis dan seorang siswa baru, berubah menjadi perjalanan cinta yang sangat menarik, dan saling menguatkan, hingga tibalah saatnya kami harus megukir cerita asmara ini dalam sebuah ikatan suci yang penuh kasih sayang dan Insya Allah senantiasa dirahmati dan diridhoi oleh Allah Swt. Aamiin..."
+            </p>
+        </div>
+    </section>
+
+    <!-- Acara Section -->
+    <section id="acara" class="py-20 bg-wedding-dark text-wedding-champagne parallax" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://lh3.googleusercontent.com/d/15NenEe87F8zb9FiNEGQOMHrgP_FonxSs');">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-cursive text-5xl mb-4">Agenda Bahagia</h2>
+                <div class="w-24 h-1 bg-wedding-gold mx-auto"></div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="grid grid-cols-4 gap-4 mb-16 max-w-lg mx-auto" data-aos="flip-up">
+                <div class="bg-white/10 backdrop-blur p-4 rounded-xl text-center border border-wedding-gold/30">
+                    <span id="days" class="block text-2xl md:text-4xl font-bold">00</span>
+                    <span class="text-[10px] uppercase">Hari</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur p-4 rounded-xl text-center border border-wedding-gold/30">
+                    <span id="hours" class="block text-2xl md:text-4xl font-bold">00</span>
+                    <span class="text-[10px] uppercase">Jam</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur p-4 rounded-xl text-center border border-wedding-gold/30">
+                    <span id="minutes" class="block text-2xl md:text-4xl font-bold">00</span>
+                    <span class="text-[10px] uppercase">Menit</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur p-4 rounded-xl text-center border border-wedding-gold/30">
+                    <span id="seconds" class="block text-2xl md:text-4xl font-bold">00</span>
+                    <span class="text-[10px] uppercase">Detik</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-1 gap-8">
+                <!-- Akad -->
+                <div class="bg-white/5 border border-wedding-gold/20 p-8 rounded-3xl text-center backdrop-blur-sm" data-aos="fade-up">
+                    <i class="fas fa-mosque text-wedding-gold text-4xl mb-4"></i>
+                    <h3 class="font-playfair text-3xl font-bold mb-4">Akad Nikah</h3>
+                    <div class="flex flex-col gap-3 text-lg">
+                        <p><i class="fas fa-calendar-day mr-2 text-wedding-gold"></i> Minggu, 14 Maret 2027</p>
+                        <p><i class="fas fa-clock mr-2 text-wedding-gold"></i> 09:00 WITA - Selesai</p>
+                        <p class="font-semibold text-wedding-gold mt-4"><i class="fas fa-map-marker-alt mr-2"></i> Lokasi:</p>
+                        <p>Masjid Raya Baitul Khairaat Sulteng, Jl. Jaelangkara</p>
+                    </div>
+                    <a href="https://maps.app.goo.gl/tsomQDvhWmeUTKjZA" target="_blank" class="inline-block mt-8 px-6 py-2 bg-wedding-gold text-wedding-dark rounded-full font-bold hover:scale-105 transition-transform">
+                        Buka Google Maps
+                    </a>
+                </div>
+            </div>
+
+            <!-- Map Iframe -->
+            <div class="mt-12 rounded-2xl overflow-hidden shadow-2xl h-80 grayscale contrast-125" data-aos="zoom-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.317769352758!2d119.865!3d-0.89!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwNTMnMjQuMCJTIDExOcKwNTEnNTQuMCJF!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Section -->
+    <section id="galeri" class="py-20 px-4 bg-wedding-cream overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-cursive text-5xl text-wedding-gold mb-2">Moments of Love</h2>
+                <p class="text-gray-500 italic">Kenangan dalam bingkai bahagia kami</p>
+            </div>
+            
+            <div class="columns-2 md:columns-3 gap-4 space-y-4">
+                <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border-2 border-white" data-aos="fade-up">
+                    <img src="https://lh3.googleusercontent.com/d/15NenEe87F8zb9FiNEGQOMHrgP_FonxSs" class="w-full hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border-2 border-white" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://lh3.googleusercontent.com/d/1bIePZFeTPO-007bMTAOUz8PmCeK_GQwC" class="w-full hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border-2 border-white" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://lh3.googleusercontent.com/d/16UcKA_A6KyJaHh-FGMHWDm8Af0KI3ZxP" class="w-full hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border-2 border-white" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://lh3.googleusercontent.com/d/18ysuHtiWc6UzXgpoWZBhJnvELmW6xj9E" class="w-full hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border-2 border-white" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://lh3.googleusercontent.com/d/1GQfBlaOWx11NpGSqftFcmTk9sNUdWELp" class="w-full hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Gift Section -->
+    <section class="py-20 bg-white px-6">
+        <div class="max-w-xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="font-cursive text-5xl text-wedding-gold mb-8">Wedding Gift</h2>
+            <p class="mb-10 text-gray-600">Doa restu Anda merupakan kado terindah bagi kami. Namun jika Anda ingin memberikan tanda kasih, dapat melalui:</p>
+            
+            <div class="p-8 border-2 border-wedding-gold/30 rounded-3xl bg-wedding-cream shadow-inner">
+                <div class="flex flex-col items-center">
+                    <span class="text-xl font-bold tracking-widest text-blue-800 mb-2">BCA</span>
+                    <p class="text-2xl font-mono font-bold mb-2">5575017328</p>
+                    <p class="font-semibold text-gray-700">An. Mohamad Hifzhan Qardhowi</p>
+                    <button onclick="copyToClipboard('5575017328')" class="mt-6 px-4 py-2 bg-wedding-gold text-white rounded-lg text-sm flex items-center gap-2 hover:bg-wedding-dark transition-colors">
+                        <i class="fas fa-copy"></i> Salin Rekening
+                    </button>
+                    <div id="copy-status" class="hidden mt-2 text-xs text-green-600 font-bold">Berhasil disalin!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP & Ucapan -->
+    <section id="rsvp" class="py-20 px-6 bg-wedding-cream">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Form RSVP -->
+                <div class="glass-morphism p-8 rounded-3xl shadow-lg" data-aos="fade-right">
+                    <h3 class="font-playfair text-2xl font-bold mb-6 text-wedding-gold">Konfirmasi Kehadiran</h3>
+                    <form id="rsvp-form" onsubmit="event.preventDefault(); alert('RSVP Berhasil dikirim!');">
+                        <div class="mb-4">
+                            <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Nama Lengkap</label>
+                            <input type="text" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-wedding-gold">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-xs uppercase font-bold text-gray-500 mb-2">Konfirmasi Kehadiran</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-wedding-gold">
+                                <option>Hadir</option>
+                                <option>Tidak Hadir</option>
+                                <option>Masih Ragu</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-wedding-gold text-white rounded-xl font-bold shadow-lg hover:bg-wedding-dark transition-all">
+                            Kirim Konfirmasi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Kolom Ucapan -->
+                <div data-aos="fade-left">
+                    <h3 class="font-playfair text-2xl font-bold mb-4 text-wedding-gold">Doa & Ucapan</h3>
+                    <p class="text-sm italic text-gray-600 mb-6">"Mohon do'anya agar pernikahan yang kami bangun, menjadi sebuah keluarga yang sakinah, mawaddah, dan warahmah hingga kelak hanya ajal yang dapat memisahkan kami berdua, Aamiin Yarabb..."</p>
+                    
+                    <div class="bg-white rounded-3xl p-6 shadow-inner h-64 overflow-y-auto mb-6 border border-wedding-gold/10">
+                        <div class="mb-4 pb-4 border-b border-gray-100 last:border-0">
+                            <p class="font-bold text-sm text-wedding-gold">Keluarga Besar Palu</p>
+                            <p class="text-sm text-gray-600">Selamat berbahagia Hifzhan dan Triana! Semoga samawa sampai maut memisahkan.</p>
+                        </div>
+                        <div class="mb-4 pb-4 border-b border-gray-100 last:border-0">
+                            <p class="font-bold text-sm text-wedding-gold">Sahabat Alumni MAN 1</p>
+                            <p class="text-sm text-gray-600">Akhirnya berlabuh juga di pelaminan. Turut bahagia ya!</p>
+                        </div>
+                    </div>
+
+                    <button class="w-full py-3 border-2 border-wedding-gold text-wedding-gold rounded-xl font-bold flex items-center justify-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Berikan Ucapan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-wedding-dark text-wedding-champagne text-center px-6">
+        <h2 class="font-cursive text-5xl mb-6">Hifzhan & Triana</h2>
+        <p class="max-w-lg mx-auto text-sm opacity-60 mb-8 italic">
+            Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih yang sebesar-besarnya.
+        </p>
+        <div class="flex justify-center gap-6 text-xl mb-12">
+            <a href="#" class="hover:text-wedding-gold"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-wedding-gold"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="text-[10px] uppercase tracking-[0.5em] opacity-40">Created with love &mdash; 2027</p>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Set Guest Name from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name').innerText = guestName;
+        }
+
+        // Handle Welcome Screen
+        function openInvitation() {
+            document.getElementById('welcome-screen').classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+            toggleMusic(); // Start music on open
+        }
+
+        // Music Controls
+        const music = document.getElementById('wedding-music');
+        const musicBtn = document.getElementById('music-control');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.classList.add('music-paused');
+            } else {
+                music.play().catch(e => console.log("Auto-play blocked"));
+                musicBtn.classList.remove('music-paused');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Countdown Timer
+        const targetDate = new Date("March 14, 2027 09:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = d.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = h.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = m.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = s.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+            }
+        }, 1000);
+
+        // Copy Clipboard
+        function copyToClipboard(text) {
+            const dummy = document.createElement("input");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            const status = document.getElementById('copy-status');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 2000);
+        }
+
+        // Smooth Active Link State for Nav
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-wedding-gold');
+                link.classList.add('text-gray-500');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-wedding-gold');
+                    link.classList.remove('text-gray-500');
+                }
+            });
+        });
+
+        // Prevent scrolling until opened
+        document.body.classList.add('overflow-hidden');
+    </script>
+</body>
+</html>
